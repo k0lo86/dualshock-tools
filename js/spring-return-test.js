@@ -480,9 +480,9 @@ export function drawSpringReturnChart(canvas, trial, config) {
 
   const t0X = Number.isFinite(trial.t_first_zero) ? xOf(trial.t_first_zero) : 0;
   const tsX = Number.isFinite(trial.t_settled) ? xOf(trial.t_settled) : plotW;
-  const labelsClose = Math.abs(tsX - t0X) < 130;
-  drawVLine(trial.t_first_zero, colors.firstZero, `t0=${trial.t_first_zero.toFixed(1)}ms`, false, 4);
-  drawVLine(trial.t_settled, colors.settled, `ts=${trial.t_settled.toFixed(1)}ms`, true, labelsClose ? 17 : 4);
+  const labelsClose = Math.abs(tsX - t0X) < 150;
+  drawVLine(trial.t_first_zero, colors.firstZero, `${l('1st zero')}=${trial.t_first_zero.toFixed(1)}ms`, false, 4);
+  drawVLine(trial.t_settled, colors.settled, `${l('settled')}=${trial.t_settled.toFixed(1)}ms`, true, labelsClose ? 17 : 4);
 
   // Plot r(t) polyline
   ctx.strokeStyle = colors.curve;
@@ -520,7 +520,7 @@ export function drawSpringReturnChart(canvas, trial, config) {
     ctx.font = '10px monospace';
     ctx.textAlign = ox > pad.left + plotW * 0.7 ? 'right' : 'left';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(`overshoot=${ov.r.toFixed(3)}`, ox + (ox > pad.left + plotW * 0.7 ? -6 : 6), oy - 4);
+    ctx.fillText(`${l('overshoot')}=${ov.r.toFixed(3)}`, ox + (ox > pad.left + plotW * 0.7 ? -6 : 6), oy - 4);
   }
 
   ctx.restore();
@@ -634,8 +634,14 @@ function renderStateStatus() {
     MEASURING: 'bg-primary',
     DONE: 'bg-success',
   };
+  const badgeLabels = {
+    IDLE: l('IDLE'),
+    ARMED: l('ARMED'),
+    MEASURING: l('MEASURING'),
+    DONE: l('DONE'),
+  };
   el.stateBadge.className = `badge fs-6 px-3 py-2 ${badgeClasses[state] || 'bg-secondary'}`;
-  el.stateBadge.textContent = state;
+  el.stateBadge.textContent = badgeLabels[state] || state;
 
   if (el.stateHint) {
     if (uiState.analyzer.statusReason === 'timeout' && state === 'IDLE') {
@@ -736,16 +742,31 @@ function renderSeriesTables() {
   }
 
   const metricDefs = [
-    { label: 't_first_zero (ms)', values: trials.map((t) => t.t_first_zero), digits: 2 },
-    { label: 't_settled (ms)', values: trials.map((t) => t.t_settled), digits: 2 },
-    { label: 'max_overshoot (r)', values: trials.map((t) => t.max_overshoot), digits: 4 },
+    {
+      label: `${l('First Zero')} (ms)`,
+      title: `${l('Time to first reach center')} (t_first_zero)`,
+      values: trials.map((t) => t.t_first_zero),
+      digits: 2,
+    },
+    {
+      label: `${l('Settled Time')} (ms)`,
+      title: `${l('Time until stable in center')} (t_settled)`,
+      values: trials.map((t) => t.t_settled),
+      digits: 2,
+    },
+    {
+      label: `${l('Max Overshoot')} (r)`,
+      title: `${l('Peak bounce past center')} (max_overshoot)`,
+      values: trials.map((t) => t.max_overshoot),
+      digits: 4,
+    },
   ];
 
-  el.statsBody.innerHTML = metricDefs.map(({ label, values, digits }) => {
+  el.statsBody.innerHTML = metricDefs.map(({ label, title, values, digits }) => {
     const s = computeSeriesStats(values);
     const minMax = s.count > 0 ? `${s.min.toFixed(digits)} – ${s.max.toFixed(digits)}` : '—';
     return `<tr>
-      <td class="fw-semibold">${escapeHtml(label)}</td>
+      <td class="fw-semibold" title="${escapeHtml(title)}">${escapeHtml(label)}</td>
       <td class="text-end">${s.count}</td>
       <td class="text-end">${fmtStat(s.median, digits)}</td>
       <td class="text-end">${fmtStat(s.iqr, digits)}</td>
