@@ -18,6 +18,12 @@ import {
 import { show_calibration_history_modal } from './modals/calibration-history-modal.js';
 import { load_stats, hide_stats } from './stats-tab.js';
 import { init_live_info, start_live_info, stop_live_info } from './live-info.js';
+import {
+  init_spring_return,
+  spring_return_handle_input,
+  spring_return_on_connect,
+  spring_return_on_disconnect
+} from './spring-return-test.js';
 import { FinetuneHistory } from './finetune-history.js';
 import * as theme from './theme.js'
 
@@ -131,6 +137,7 @@ function gboot() {
     // Keep content clear of the fixed-bottom footer (which can wrap to multiple rows on narrow widths)
     adjustFooterClearance();
     init_live_info();
+    init_spring_return(() => $("#devname").text().trim() || 'DualSense');
     window.addEventListener('resize', adjustFooterClearance);
   }
 
@@ -428,6 +435,7 @@ async function continue_connection({data, device}) {
     // Shows the Stats tab if the controller provides usage statistics
     await load_stats(controllerInstance);
     start_live_info(controllerInstance);
+    spring_return_on_connect(controllerInstance);
   } catch(err) {
     await disconnect();
     throw err;
@@ -441,6 +449,7 @@ async function disconnect() {
   la("disconnect");
   hide_stats();
   stop_live_info();
+  spring_return_on_disconnect();
   if(!controller?.isConnected()) {
     controller = null;
     return;
@@ -1115,7 +1124,7 @@ function isRangeCalibrationVisible() {
 }
 
 // Callback function to handle UI updates after controller input processing
-function handleControllerInput({ changes, inputConfig, touchPoints, batteryStatus }) {
+function handleControllerInput({ changes, inputConfig, touchPoints, batteryStatus, rawSticks, timestamp }) {
   const { buttonMap } = inputConfig;
 
   // Open Quick Test modal if options button is pressed while L1 is held down
@@ -1159,6 +1168,10 @@ function handleControllerInput({ changes, inputConfig, touchPoints, batteryStatu
 
     case 'tests-tab':
       handle_test_input(changes);
+      break;
+
+    case 'spring-return-tab':
+      spring_return_handle_input(rawSticks, timestamp);
       break;
   }
 

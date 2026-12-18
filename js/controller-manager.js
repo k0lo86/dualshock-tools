@@ -537,21 +537,33 @@ class ControllerManager {
   }
 
   /**
+  * Read unrounded normalized stick positions [-1, 1] directly from a raw HID report.
+  * @param {DataView} data - Input data view
+  * @param {Object|undefined} stickBytes - Byte offsets for lx, ly, rx, ry
+  * @returns {{left: {x: number, y: number}, right: {x: number, y: number}}}
+  */
+  _readRawSticks(data, stickBytes) {
+    const { lx, ly, rx, ry } = stickBytes ?? { lx: 0, ly: 1, rx: 2, ry: 3 };
+    const readAxis = (byte) =>
+      byte === undefined ? 0 : (data.getUint8(byte) - 127.5) / 128;
+
+    return {
+      left: { x: readAxis(lx), y: readAxis(ly) },
+      right: { x: readAxis(rx), y: readAxis(ry) }
+    };
+  }
+
+  /**
   * Generic button processing for DS4/DS5
   * Records button states and returns changes
   */
-  _recordButtonStates(data, BUTTON_MAP, dpadByte, l2AnalogByte, r2AnalogByte, stickBytes) {
+  _recordButtonStates(data, BUTTON_MAP, dpadByte, l2AnalogByte, r2AnalogByte, rawSticks) {
     const changes = {};
 
-    // Stick positions: bytes 0-3 unless the device layout says otherwise;
-    // axes without a byte (e.g. the missing second stick on VR2) read as 0
-    const { lx, ly, rx, ry } = stickBytes ?? { lx: 0, ly: 1, rx: 2, ry: 3 };
-    const readAxis = (byte) =>
-      byte === undefined ? 0 : Math.round((data.getUint8(byte) - 127.5) / 128 * 100) / 100;
-
+    const roundAxis = (v) => Math.round(v * 100) / 100;
     const newSticks = {
-      left: { x: readAxis(lx), y: readAxis(ly) },
-      right: { x: readAxis(rx), y: readAxis(ry) }
+      left: { x: roundAxis(rawSticks.left.x), y: roundAxis(rawSticks.left.y) },
+      right: { x: roundAxis(rawSticks.right.x), y: roundAxis(rawSticks.right.y) }
     };
 
     if (this._sticksChanged(this.button_states.sticks, newSticks)) {
@@ -620,17 +632,21 @@ class ControllerManager {
   * @returns {Object} Changes object containing processed input data
   */
   processControllerInput(inputData) {
+    const timestamp = performance.now();
     const { data } = inputData;
 
     // Keep the latest raw report around for debug/inspection views
     this.lastRawInput = data;
 
     const inputConfig = this.currentController.getInputConfig();
-    const { buttonMap, dpadByte, l2AnalogByte, r2AnalogByte, imuOffset } = inputConfig;
+    const { buttonMap, dpadByte, l2AnalogByte, r2AnalogByte, imuOffset, stickBytes } = inputConfig;
     const { touchpadOffset } = inputConfig;
 
+    // Unrounded raw stick coordinates captured directly from this HID report
+    const rawSticks = this._readRawSticks(data, stickBytes);
+
     // Process button states using the device-specific configuration
-    const changes = this._recordButtonStates(data, buttonMap, dpadByte, l2AnalogByte, r2AnalogByte, inputConfig.stickBytes);
+    const changes = this._recordButtonStates(data, buttonMap, dpadByte, l2AnalogByte, r2AnalogByte, rawSticks);
 
     // Record IMU state if available
     const imuChanges = this._parseImuState(data, imuOffset);
@@ -651,6 +667,8 @@ class ControllerManager {
       inputConfig: { buttonMap },
       touchPoints: this.touchPoints,
       batteryStatus: this.batteryStatus,
+      rawSticks,
+      timestamp,
     };
 
     this.inputHandler(result);

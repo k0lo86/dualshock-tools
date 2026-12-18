@@ -243,3 +243,8 @@ dl.row {
 	background-color: var(--bs-warning-bg-subtle);
 	color: var(--bs-warning-text-emphasis);
 }
+
+.sr-num {
+	font-variant-numeric: tabular-nums;
+	font-family: $font-family;
+}
