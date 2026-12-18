@@ -146,7 +146,7 @@
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="spring-return-tab" data-bs-toggle="tab" data-bs-target="#spring-return-content" type="button" role="tab" aria-controls="spring-return-content" aria-selected="false">
-            <i class="fas fa-wave-square"></i>&nbsp;&nbsp;<span>Spring Return Test</span>
+            <i class="fas fa-wave-square"></i>&nbsp;&nbsp;<span class="ds-i18n">Spring Return Test</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -395,22 +395,22 @@
               <div class="col-lg-5">
                 <div class="card mb-3">
                   <div class="card-header d-flex justify-content-between align-items-center">
-                    <span><i class="fas fa-sliders-h me-2"></i>Spring Return Test Setup</span>
-                    <span class="badge bg-info text-dark">Raw HID + performance.now()</span>
+                    <span><i class="fas fa-sliders-h me-2"></i><span class="ds-i18n">Spring Return Test Setup</span></span>
+                    <span class="badge bg-info text-dark ds-i18n">Raw HID + performance.now()</span>
                   </div>
                   <div class="card-body vstack gap-3">
                     <div>
-                      <label class="form-label fw-semibold mb-1">Stick Axis</label>
+                      <label class="form-label fw-semibold mb-1 ds-i18n">Stick Axis</label>
                       <div class="btn-group w-100" role="group" aria-label="Stick axis">
                         <input type="radio" class="btn-check" name="srAxis" id="sr-axis-l" value="L" checked>
-                        <label class="btn btn-outline-primary" for="sr-axis-l">L (Left Stick)</label>
+                        <label class="btn btn-outline-primary ds-i18n" for="sr-axis-l">L (Left Stick)</label>
                         <input type="radio" class="btn-check" name="srAxis" id="sr-axis-r" value="R">
-                        <label class="btn btn-outline-primary" for="sr-axis-r">R (Right Stick)</label>
+                        <label class="btn btn-outline-primary ds-i18n" for="sr-axis-r">R (Right Stick)</label>
                       </div>
                     </div>
 
                     <div>
-                      <label for="sr-module-label" class="form-label fw-semibold mb-1">Module Label (for CSV)</label>
+                      <label for="sr-module-label" class="form-label fw-semibold mb-1 ds-i18n">Module Label (for CSV)</label>
                       <input type="text" class="form-control form-control-sm mb-2" id="sr-module-label" value="Alps" placeholder="e.g. Alps, TMR, 80GF, 100GF">
                       <div class="d-flex flex-wrap gap-1">
                         <button type="button" class="btn btn-sm btn-outline-secondary sr-module-preset" data-preset="Alps">Alps</button>
@@ -422,36 +422,36 @@
 
                     <div class="row g-2">
                       <div class="col-6">
-                        <label for="sr-arm-threshold" class="form-label small mb-1">Arm threshold (r &ge;)</label>
+                        <label for="sr-arm-threshold" class="form-label small mb-1"><span class="ds-i18n">Arm threshold</span> (r &ge;)</label>
                         <input type="number" class="form-control form-control-sm sr-num" id="sr-arm-threshold" value="0.90" min="0.10" max="1.00" step="0.01">
                       </div>
                       <div class="col-6">
-                        <label for="sr-arm-duration" class="form-label small mb-1">Arm time (ms)</label>
+                        <label for="sr-arm-duration" class="form-label small mb-1"><span class="ds-i18n">Arm time</span> (ms)</label>
                         <input type="number" class="form-control form-control-sm sr-num" id="sr-arm-duration" value="2000" min="50" max="10000" step="100">
                       </div>
                       <div class="col-4">
-                        <label for="sr-start-threshold" class="form-label small mb-1">Start (r &lt;)</label>
+                        <label for="sr-start-threshold" class="form-label small mb-1"><span class="ds-i18n">Start</span> (r &lt;)</label>
                         <input type="number" class="form-control form-control-sm sr-num" id="sr-start-threshold" value="0.85" min="0.05" max="0.99" step="0.01">
                       </div>
                       <div class="col-4">
-                        <label for="sr-zero-threshold" class="form-label small mb-1">Zero (r &le;)</label>
+                        <label for="sr-zero-threshold" class="form-label small mb-1"><span class="ds-i18n">Zero</span> (r &le;)</label>
                         <input type="number" class="form-control form-control-sm sr-num" id="sr-zero-threshold" value="0.04" min="0.005" max="0.50" step="0.01">
                       </div>
                       <div class="col-4">
-                        <label for="sr-settle-duration" class="form-label small mb-1">Settle (ms)</label>
+                        <label for="sr-settle-duration" class="form-label small mb-1"><span class="ds-i18n">Settle</span> (ms)</label>
                         <input type="number" class="form-control form-control-sm sr-num" id="sr-settle-duration" value="40" min="1" max="500" step="5">
                       </div>
                     </div>
 
                     <div class="d-flex flex-wrap gap-2">
                       <button type="button" class="btn btn-sm btn-outline-secondary" id="sr-reset-state-btn">
-                        <i class="fas fa-rotate-left me-1"></i>Reset State
+                        <i class="fas fa-rotate-left me-1"></i><span class="ds-i18n">Reset State</span>
                       </button>
                       <button type="button" class="btn btn-sm btn-outline-danger" id="sr-clear-series-btn" disabled>
-                        <i class="fas fa-trash me-1"></i>Clear Series
+                        <i class="fas fa-trash me-1"></i><span class="ds-i18n">Clear Series</span>
                       </button>
                       <button type="button" class="btn btn-sm btn-success ms-auto" id="sr-export-csv-btn" disabled>
-                        <i class="fas fa-file-csv me-1"></i>Export CSV
+                        <i class="fas fa-file-csv me-1"></i><span class="ds-i18n">Export CSV</span>
                       </button>
                     </div>
                   </div>
@@ -459,7 +459,7 @@
 
                 <div class="card">
                   <div class="card-header d-flex justify-content-between align-items-center">
-                    <span><i class="fas fa-bullseye me-2"></i>Live State</span>
+                    <span><i class="fas fa-bullseye me-2"></i><span class="ds-i18n">Live State</span></span>
                     <span class="badge bg-secondary fs-6 px-3 py-2" id="sr-state-badge">IDLE</span>
                   </div>
                   <div class="card-body vstack gap-2">
@@ -467,7 +467,7 @@
 
                     <div>
                       <div class="d-flex justify-content-between small mb-1">
-                        <span>Arming progress</span>
+                        <span class="ds-i18n">Arming progress</span>
                         <span class="sr-num" id="sr-arm-progress-text">0 / 2000 ms</span>
                       </div>
                       <div class="progress" style="height: 8px;">
@@ -509,7 +509,7 @@
               <div class="col-lg-7">
                 <div class="card h-100">
                   <div class="card-header d-flex justify-content-between align-items-center">
-                    <span><i class="fas fa-chart-area me-2"></i>Last Trial r(t)</span>
+                    <span><i class="fas fa-chart-area me-2"></i><span class="ds-i18n">Last Trial r(t)</span></span>
                     <span class="small text-muted sr-num" id="sr-last-samples">—</span>
                   </div>
                   <div class="card-body d-flex flex-column">
@@ -544,19 +544,19 @@
               <div class="col-12">
                 <div class="card mb-3">
                   <div class="card-header">
-                    <i class="fas fa-table me-2"></i>Series Statistics
+                    <i class="fas fa-table me-2"></i><span class="ds-i18n">Series Statistics</span>
                   </div>
                   <div class="card-body p-0">
                     <div class="table-responsive">
                       <table class="table table-sm table-hover mb-0 sr-num">
                         <thead>
                           <tr>
-                            <th>Metric</th>
+                            <th class="ds-i18n">Metric</th>
                             <th class="text-end">N</th>
-                            <th class="text-end">Median</th>
+                            <th class="text-end ds-i18n">Median</th>
                             <th class="text-end">IQR</th>
-                            <th class="text-end">Std Dev</th>
-                            <th class="text-end">Mean</th>
+                            <th class="text-end ds-i18n">Std Dev</th>
+                            <th class="text-end ds-i18n">Mean</th>
                             <th class="text-end">Min – Max</th>
                           </tr>
                         </thead>
@@ -568,7 +568,7 @@
 
                 <div class="card">
                   <div class="card-header d-flex justify-content-between align-items-center">
-                    <span><i class="fas fa-list-ol me-2"></i>Series Trials</span>
+                    <span><i class="fas fa-list-ol me-2"></i><span class="ds-i18n">Series Trials</span></span>
                     <span class="badge bg-secondary" id="sr-trials-count">0</span>
                   </div>
                   <div class="card-body p-0">
@@ -577,12 +577,12 @@
                         <thead>
                           <tr>
                             <th class="text-end">#</th>
-                            <th class="text-center">Axis</th>
-                            <th>Module</th>
+                            <th class="text-center ds-i18n">Axis</th>
+                            <th class="ds-i18n">Module</th>
                             <th class="text-end">t_first_zero (ms)</th>
                             <th class="text-end">t_settled (ms)</th>
                             <th class="text-end">max_overshoot (r)</th>
-                            <th class="text-end">Samples (Hz)</th>
+                            <th class="text-end ds-i18n">Samples (Hz)</th>
                             <th></th>
                           </tr>
                         </thead>

@@ -114,6 +114,7 @@ function lang_reset_page() {
   $("#authorMsg").html("");
   $("#curLang").html("English");
   document.title = lang_orig_text[".title"];
+  window.dispatchEvent(new CustomEvent('ds-lang-changed'));
 }
 
 function lang_set_direction(new_direction, lang_name) {
@@ -182,6 +183,7 @@ function lang_translate(target_file, target_lang, target_direction) {
           $("#authorMsg").html(lang_cur[".authorMsg"]);
         }
         $("#curLang").html(available_langs[target_lang]["name"]);
+        window.dispatchEvent(new CustomEvent('ds-lang-changed'));
 
         resolve();
       })
@@ -193,4 +195,6 @@ function lang_translate(target_file, target_lang, target_direction) {
 }
 
 // Make lang_set available globally for onclick handlers in HTML
-window.lang_set = lang_set;
+if (typeof window !== 'undefined') {
+  window.lang_set = lang_set;
+}

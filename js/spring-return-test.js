@@ -1,5 +1,11 @@
 'use strict';
 
+import { l } from './translations.js';
+
+function fmt(template, vars = {}) {
+  return String(template).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+}
+
 export const SPRING_RETURN_DEFAULTS = Object.freeze({
   armThreshold: 0.90,
   armDurationMs: 2000,
@@ -367,7 +373,7 @@ export function drawSpringReturnChart(canvas, trial, config) {
     ctx.font = '13px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('No completed trial yet — pull stick to arm, then release.', cssWidth / 2, cssHeight / 2);
+    ctx.fillText(l('No completed trial yet — pull stick to arm, then release.'), cssWidth / 2, cssHeight / 2);
     ctx.restore();
     return;
   }
@@ -633,7 +639,10 @@ function renderStateStatus() {
 
   if (el.stateHint) {
     if (uiState.analyzer.statusReason === 'timeout' && state === 'IDLE') {
-      el.stateHint.textContent = `Measurement timed out (did not stay <= ${uiState.analyzer.zeroThreshold.toFixed(2)} for ${uiState.analyzer.settleDurationMs} ms).`;
+      el.stateHint.textContent = fmt(
+        l('Measurement timed out (did not stay <= {zero} for {ms} ms).'),
+        { zero: uiState.analyzer.zeroThreshold.toFixed(2), ms: uiState.analyzer.settleDurationMs }
+      );
       el.stateHint.className = 'small text-danger mb-0';
     } else {
       el.stateHint.className = 'small text-muted mb-0';
@@ -641,10 +650,10 @@ function renderStateStatus() {
       const armMs = uiState.analyzer.armDurationMs;
       const startThr = uiState.analyzer.getEffectiveStartThreshold().toFixed(2);
       const hints = {
-        IDLE: `Hold ${uiState.axis} stick at r >= ${armThr} for ${armMs} ms to arm.`,
-        ARMED: `ARMED! Release stick cleanly (triggers when r < ${startThr}).`,
-        MEASURING: 'Measuring raw HID spring return...',
-        DONE: `Trial recorded. Hold r >= ${armThr} for ${armMs} ms for next trial.`,
+        IDLE: fmt(l('Hold {axis} stick at r >= {thr} for {ms} ms to arm.'), { axis: uiState.axis, thr: armThr, ms: armMs }),
+        ARMED: fmt(l('ARMED! Release stick cleanly (triggers when r < {thr}).'), { thr: startThr }),
+        MEASURING: l('Measuring raw HID spring return...'),
+        DONE: fmt(l('Trial recorded. Hold r >= {thr} for {ms} ms for next trial.'), { thr: armThr, ms: armMs }),
       };
       el.stateHint.textContent = hints[state] || '';
     }
@@ -747,10 +756,11 @@ function renderSeriesTables() {
   }).join('');
 
   if (trials.length === 0) {
-    el.trialsBody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-3">No trials recorded yet.</td></tr>`;
+    el.trialsBody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-3">${escapeHtml(l('No trials recorded yet.'))}</td></tr>`;
     return;
   }
 
+  const removeTitle = escapeHtml(l('Remove trial'));
   el.trialsBody.innerHTML = trials.map((t, idx) => {
     const hz = t.sampleRateHz ? `${Math.round(t.sampleRateHz)} Hz` : '—';
     return `<tr>
@@ -762,7 +772,7 @@ function renderSeriesTables() {
       <td class="text-end">${t.max_overshoot.toFixed(4)}</td>
       <td class="text-end">${t.samplesCount} (${hz})</td>
       <td class="text-end">
-        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 sr-delete-trial" data-index="${idx}" title="Remove trial">
+        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 sr-delete-trial" data-index="${idx}" title="${removeTitle}">
           <i class="fas fa-times"></i>
         </button>
       </td>
@@ -902,9 +912,20 @@ export function init_spring_return(getControllerName = () => 'DualSense') {
     }
   });
 
+  const refreshDynamicI18n = () => {
+    const curEl = getElements();
+    if (curEl.moduleInput) {
+      curEl.moduleInput.placeholder = l('e.g. Alps, TMR, 80GF, 100GF');
+    }
+    renderStateStatus();
+    renderLastTrialSummary();
+    renderSeriesTables();
+  };
+
+  window.addEventListener('ds-lang-changed', refreshDynamicI18n);
+
   syncConfigFromInputs();
-  renderLastTrialSummary();
-  renderSeriesTables();
+  refreshDynamicI18n();
 }
 
 export function spring_return_on_connect(controllerInstance) {
