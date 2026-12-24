@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](CONTRIBUTING.pl.md)
+
 # Contributing
 
 Thanks for contributing! These guidelines are mainly about keeping changes easy to review and maintain.

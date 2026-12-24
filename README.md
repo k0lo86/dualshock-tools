@@ -1,8 +1,10 @@
+🌐 **English** | [Polski](README.pl.md)
+
 # DualShock Calibration GUI
 
 A web-based calibration tool for PlayStation DualShock 4, DualSense, and DualSense Edge controllers using the WebHID API.
 
-The live version of this project is available at [https://dualshock-tools.github.io](https://dualshock-tools.github.io).
+The live version of this project is available at [https://gamepad.k0lo.pl](https://gamepad.k0lo.pl).
 
 No installation is required: simply open the website in a WebHID-compatible browser.
 

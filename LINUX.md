@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](LINUX.pl.md)
+
 # Linux Setup Guide for DualShock / DualSense Tools
 
 This .md resolving problem of `Main Error Stack: NotAllowedError: Failed to open the device` on Linux.

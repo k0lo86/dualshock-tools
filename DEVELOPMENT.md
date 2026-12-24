@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](DEVELOPMENT.pl.md)
+
 # Development Guide
 
 ## Requirements

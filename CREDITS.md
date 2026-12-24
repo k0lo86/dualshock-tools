@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](CREDITS.pl.md)
+
 # Credits
 
 ## Developers

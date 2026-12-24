@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](README_check_translations.pl.md)
+
 # Translation String Checker
 
 This script analyzes the DualShock Tools codebase to find translation strings and compares them with the language files to identify discrepancies.

@@ -1,3 +1,5 @@
+🌐 **English** | [Polski](TRANSLATIONS.pl.md)
+
 # Translations Guidelines
 
 ## Overview
